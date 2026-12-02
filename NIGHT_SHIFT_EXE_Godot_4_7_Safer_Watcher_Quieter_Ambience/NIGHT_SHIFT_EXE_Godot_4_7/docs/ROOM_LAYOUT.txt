@@ -1,0 +1,44 @@
+NIGHT_SHIFT.EXE — SECURITY ROOM + MORNING OFFICE LAYOUT
+======================================================
+
+Coordinate convention
+--------------------
+54 m x 56 m office. X runs west (-) to east (+); Z runs south entrance (+) to north (-).
+
+Security Control Room
+---------------------
+The player starts inside the enclosed Security Control Room in the southeast wing.
+- Room footprint approximately x=4.95..15.55, z=16.5..27.85.
+- The desk sits at (10.2, 0, 20.4), inside the room.
+- The player spawns at (10.2, 0.05, 23.5), facing the monitor desk.
+- Exit through the open west doorway into the central hall. You must leave the room to inspect or purge physical anomalies and to perform hourly keycard scans.
+- Two independent CCTV monitors are mounted on the desk. Each monitor has its own SubViewport, two camera feeds, a Cycle button and a Report button.
+  * Monitor 1: Cubicle Farm / Server Room.
+  * Monitor 2: Executive Hall / Breakroom.
+
+Glass and daylight
+------------------
+West and east perimeter walls are full-height transparent glass curtain walls with architectural mullions. Interior glass office partitions remain translucent. At 06:00 a warm directional sunlight source, visible sun disc and brighter ambient environment create a calm morning reset.
+
+Coworkers / morning phase
+-------------------------
+Six coworkers become visible at 06:00 and quietly animate at their desks or stations. They are interactable by right-click. Their dialogue intentionally dismisses the player's report: the camera logs are clean, the lights had a scheduled timer, or the player needs rest. MorningDirector runs a safe 06:00–09:00 day-shift clock with anomaly spawning and patrols disabled. The player remains free to walk and talk.
+
+Interaction controls
+--------------------
+- Left mouse click: purge a targeted active anomaly directly while close enough to aim at it.
+- Right mouse click: use CCTV buttons, open the bypass, swipe the keycard terminal, or talk to coworkers.
+- E: keyboard fallback for right-click interactions.
+- F: toggle flashlight; keep it on the White Eyes for 1.5 seconds.
+- Esc: release mouse; click again to capture.
+- Crosshair: one 4 px semi-transparent dot; turns cyan when a valid target is in range.
+
+The hourly terminal remains in the north main hall at (0, 0, -24). When the main path is blocked, the objective marker routes through the side bypass before the keycard scan.
+
+
+LATEST STABILITY / MORNING UPDATE
+- The south/front entrance is closed by four continuous collision-enabled glass panels with central sliding-door leaves and a full-width header. The player can no longer walk through the exterior opening and fall off the floor plate.
+- A hidden safety catch floor spans below the office as a secondary guard against accidental gaps in future room edits.
+- The 06:00–09:00 sun disc travels along the east curtain glazing and rises slightly; the warm DirectionalLight3D rotates along with it.
+- Six day-shift coworkers now patrol short, individual loops in the central hall, pause at task points, swing arms/legs while walking, and are raycast-interactable.
+- Active anomalies build screen glitch after 1.25 seconds within 6 metres; leaving the proximity radius lets the static fade.

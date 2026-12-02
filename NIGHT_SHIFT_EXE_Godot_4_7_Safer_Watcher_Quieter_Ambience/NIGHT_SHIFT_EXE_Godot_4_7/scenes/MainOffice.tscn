@@ -1,0 +1,347 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://scripts/MainOffice.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/OfficeBuilder.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/AnomalyManager.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/SecurityDesk.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/AnomalyNode.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/WhiteEyes.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/LoopingCorridor.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/PatrolInteractable.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/NightDirector.gd" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="11"]
+[ext_resource type="Script" path="res://scripts/MorningDirector.gd" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/Coworker.tscn" id="13"]
+[ext_resource type="Script" path="res://scripts/NightStalker.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/AmbientOfficeAudio.gd" id="15"]
+
+[sub_resource type="Environment" id="Environment_office"]
+background_mode = 1
+background_color = Color(0.018, 0.022, 0.032, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.19, 0.23, 0.31, 1)
+ambient_light_energy = 0.34
+
+[sub_resource type="BoxShape3D" id="StraightGateShape"]
+size = Vector3(7.5, 2.8, 0.9)
+
+[sub_resource type="BoxShape3D" id="BypassDoorShape"]
+size = Vector3(0.18, 2.25, 2.8)
+
+[sub_resource type="BoxMesh" id="BypassDoorMesh"]
+size = Vector3(0.18, 2.25, 2.8)
+
+[sub_resource type="StandardMaterial3D" id="BypassDoorMaterial"]
+albedo_color = Color(0.12, 0.18, 0.24, 1)
+metallic = 0.35
+roughness = 0.55
+
+[sub_resource type="BoxShape3D" id="TerminalShape"]
+size = Vector3(0.95, 2.0, 0.82)
+
+[sub_resource type="BoxMesh" id="TerminalMesh"]
+size = Vector3(0.95, 2.0, 0.82)
+
+[sub_resource type="StandardMaterial3D" id="TerminalMaterial"]
+albedo_color = Color(0.09, 0.13, 0.17, 1)
+metallic = 0.5
+roughness = 0.42
+
+[sub_resource type="BoxMesh" id="TerminalScreenMesh"]
+size = Vector3(0.68, 0.48, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="TerminalScreenMaterial"]
+albedo_color = Color(0.10, 0.72, 0.88, 1)
+shading_mode = 0
+emission_enabled = true
+emission = Color(0.08, 0.78, 1, 1)
+emission_energy_multiplier = 1.7
+
+[sub_resource type="BoxMesh" id="TerminalReaderMesh"]
+size = Vector3(0.28, 0.16, 0.045)
+
+[sub_resource type="StandardMaterial3D" id="TerminalReaderMaterial"]
+albedo_color = Color(0.2, 0.95, 0.58, 1)
+shading_mode = 0
+emission_enabled = true
+emission = Color(0.1, 1, 0.42, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="BoxShape3D" id="BypassRouteShape"]
+size = Vector3(3.45, 2.65, 13.2)
+
+[sub_resource type="CylinderMesh" id="BeaconBeamMesh"]
+top_radius = 0.12
+bottom_radius = 0.20
+height = 2.5
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="BeaconBeamMaterial"]
+albedo_color = Color(0.16, 0.70, 0.95, 0.36)
+shading_mode = 0
+transparency = 1
+emission_enabled = true
+emission = Color(0.06, 0.64, 1, 1)
+emission_energy_multiplier = 1.25
+
+[sub_resource type="TorusMesh" id="BeaconRingMesh"]
+inner_radius = 0.52
+outer_radius = 0.70
+rings = 12
+ring_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="BeaconRingMaterial"]
+albedo_color = Color(0.22, 0.85, 1, 1)
+shading_mode = 0
+emission_enabled = true
+emission = Color(0.12, 0.72, 1, 1)
+emission_energy_multiplier = 2.0
+
+[node name="MainOffice" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_office")
+
+[node name="OfficeAmbience" type="AudioStreamPlayer" parent="."]
+script = ExtResource("15")
+
+[node name="NightStalker" type="Node3D" parent="."]
+position = Vector3(0, 0, -3)
+script = ExtResource("14")
+
+[node name="WorldGeometry" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="NavigationTargets" type="Node3D" parent="."]
+
+[node name="SecurityRoomExit" type="Node3D" parent="NavigationTargets"]
+position = Vector3(4.7, 1.0, 21.6)
+
+[node name="ZoneMarkers" type="Node3D" parent="."]
+
+[node name="CubicleFarm" type="Node3D" parent="ZoneMarkers"]
+
+[node name="Anomalies" type="Node3D" parent="ZoneMarkers/CubicleFarm"]
+
+[node name="PCMonitorAnomaly" parent="ZoneMarkers/CubicleFarm/Anomalies" instance=ExtResource("6")]
+position = Vector3(-10.0, 0.0, -10.0)
+prop_kind = 0
+zone_id = "cubicle_farm"
+severity = 1
+
+[node name="ServerRoom" type="Node3D" parent="ZoneMarkers"]
+
+[node name="Anomalies" type="Node3D" parent="ZoneMarkers/ServerRoom"]
+
+[node name="FloatingChairAnomaly" parent="ZoneMarkers/ServerRoom/Anomalies" instance=ExtResource("6")]
+position = Vector3(13.2, 0.0, -10.0)
+prop_kind = 1
+zone_id = "server_room"
+severity = 2
+
+[node name="WhiteEyesBehindRack" parent="ZoneMarkers/ServerRoom" instance=ExtResource("7")]
+position = Vector3(22.0, 1.9, -18.0)
+zone_id = "server_room"
+blocks_patrol = false
+
+[node name="ExecutiveHallway" type="Node3D" parent="ZoneMarkers"]
+
+[node name="Anomalies" type="Node3D" parent="ZoneMarkers/ExecutiveHallway"]
+
+[node name="HallwayPrinterAnomaly" parent="ZoneMarkers/ExecutiveHallway/Anomalies" instance=ExtResource("6")]
+position = Vector3(0.0, 0.0, -14.2)
+prop_kind = 2
+zone_id = "executive_hallway"
+severity = 3
+blocks_patrol = true
+
+[node name="WhiteEyesInHall" parent="ZoneMarkers/ExecutiveHallway" instance=ExtResource("7")]
+position = Vector3(0.4, 1.8, -15.3)
+zone_id = "executive_hallway"
+blocks_patrol = true
+
+[node name="Breakroom" type="Node3D" parent="ZoneMarkers"]
+
+[node name="Anomalies" type="Node3D" parent="ZoneMarkers/Breakroom"]
+
+[node name="BreakroomMonitorAnomaly" parent="ZoneMarkers/Breakroom/Anomalies" instance=ExtResource("6")]
+position = Vector3(-10.5, 0.0, 13.0)
+prop_kind = 0
+zone_id = "breakroom"
+severity = 1
+
+[node name="ExecutiveDeskAnomaly" parent="ZoneMarkers/ExecutiveHallway/Anomalies" instance=ExtResource("6")]
+position = Vector3(20.5, 0.0, 12.8)
+prop_kind = 2
+zone_id = "executive_hallway"
+severity = 2
+
+[node name="AnomalyManager" type="Node" parent="."]
+script = ExtResource("3")
+spawn_interval_min = 15.0
+spawn_interval_max = 25.0
+max_unpurged_anomalies = 4
+
+[node name="SecurityDesk" parent="." instance=ExtResource("5")]
+position = Vector3(10.2, 0.0, 20.4)
+
+[node name="Player" parent="." instance=ExtResource("4")]
+position = Vector3(10.2, 0.05, 23.5)
+
+[node name="LoopingCorridor" type="Node3D" parent="."]
+script = ExtResource("8")
+
+[node name="StraightGate" type="Area3D" parent="LoopingCorridor"]
+position = Vector3(0.0, 1.0, -10.0)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LoopingCorridor/StraightGate"]
+shape = SubResource("StraightGateShape")
+
+[node name="BypassDoor" type="StaticBody3D" parent="LoopingCorridor"]
+position = Vector3(4.12, 1.15, -8.5)
+script = ExtResource("9")
+action = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LoopingCorridor/BypassDoor"]
+shape = SubResource("BypassDoorShape")
+
+[node name="DoorMesh" type="MeshInstance3D" parent="LoopingCorridor/BypassDoor"]
+mesh = SubResource("BypassDoorMesh")
+material_override = SubResource("BypassDoorMaterial")
+
+[node name="BypassRouteArea" type="Area3D" parent="LoopingCorridor"]
+position = Vector3(6.0, 1.0, -15.0)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LoopingCorridor/BypassRouteArea"]
+shape = SubResource("BypassRouteShape")
+
+[node name="KeycardTerminal" type="StaticBody3D" parent="LoopingCorridor"]
+position = Vector3(0.0, 0.0, -24.0)
+script = ExtResource("9")
+action = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LoopingCorridor/KeycardTerminal"]
+position = Vector3(0.0, 1.0, 0.0)
+shape = SubResource("TerminalShape")
+
+[node name="TerminalMesh" type="MeshInstance3D" parent="LoopingCorridor/KeycardTerminal"]
+position = Vector3(0.0, 1.0, 0.0)
+mesh = SubResource("TerminalMesh")
+material_override = SubResource("TerminalMaterial")
+
+[node name="TerminalScreen" type="MeshInstance3D" parent="LoopingCorridor/KeycardTerminal"]
+position = Vector3(0.0, 1.48, 0.44)
+mesh = SubResource("TerminalScreenMesh")
+material_override = SubResource("TerminalScreenMaterial")
+
+[node name="CardReader" type="MeshInstance3D" parent="LoopingCorridor/KeycardTerminal"]
+position = Vector3(0.0, 0.94, 0.46)
+mesh = SubResource("TerminalReaderMesh")
+material_override = SubResource("TerminalReaderMaterial")
+
+[node name="TerminalLabel" type="Label3D" parent="LoopingCorridor/KeycardTerminal"]
+position = Vector3(0.0, 1.92, 0.0)
+text = "KEYCARD SCAN"
+font_size = 48
+pixel_size = 0.006
+outline_size = 5
+modulate = Color(0.58, 0.91, 1, 1)
+billboard = 1
+
+[node name="TerminalBeacon" type="Node3D" parent="LoopingCorridor"]
+position = Vector3(0.0, 0.0, -24.0)
+visible = false
+
+[node name="BeaconBeam" type="MeshInstance3D" parent="LoopingCorridor/TerminalBeacon"]
+position = Vector3(0.0, 2.0, 0.0)
+mesh = SubResource("BeaconBeamMesh")
+material_override = SubResource("BeaconBeamMaterial")
+
+[node name="BeaconRing" type="MeshInstance3D" parent="LoopingCorridor/TerminalBeacon"]
+position = Vector3(0.0, 0.38, 0.0)
+mesh = SubResource("BeaconRingMesh")
+material_override = SubResource("BeaconRingMaterial")
+
+[node name="BeaconLabel" type="Label3D" parent="LoopingCorridor/TerminalBeacon"]
+position = Vector3(0.0, 3.65, 0.0)
+text = "KEYCARD TERMINAL"
+font_size = 58
+pixel_size = 0.006
+outline_size = 6
+modulate = Color(0.54, 0.89, 1, 1)
+billboard = 1
+
+[node name="BeaconLight" type="OmniLight3D" parent="LoopingCorridor/TerminalBeacon"]
+position = Vector3(0.0, 1.9, 0.0)
+light_color = Color(0.12, 0.72, 1, 1)
+light_energy = 0.85
+omni_range = 4.0
+shadow_enabled = false
+
+[node name="NightDirector" type="Node" parent="."]
+script = ExtResource("10")
+seconds_per_hour = 90.0
+
+[node name="HUD" parent="." instance=ExtResource("11")]
+
+[node name="MorningDirector" type="Node" parent="."]
+script = ExtResource("12")
+seconds_per_hour = 70.0
+morning_end_hour = 9
+
+[node name="MorningWorkers" type="Node3D" parent="."]
+visible = false
+
+[node name="MayaChen" parent="MorningWorkers" instance=ExtResource("13")]
+position = Vector3(-15.0, 0.0, -20.0)
+patrol_points = PackedVector3Array(-20.0, 0.0, -20.0, -12.0, 0.0, -20.0, -12.0, 0.0, -12.0, -20.0, 0.0, -12.0)
+worker_name = "Maya Chen"
+role = "Systems Analyst"
+dialogue = PackedStringArray("I didn't see anything unusual last night. The office looked normal when I got in.", "You should get some coffee. You look exhausted.", "Facilities checked the logs. There was no incident.")
+shirt_color = Color(0.18, 0.39, 0.55, 1)
+
+[node name="EthanBrooks" parent="MorningWorkers" instance=ExtResource("13")]
+position = Vector3(17.0, 0.0, -20.0)
+patrol_points = PackedVector3Array(13.0, 0.0, -20.0, 22.0, 0.0, -20.0, 22.0, 0.0, -12.0, 13.0, 0.0, -12.0)
+worker_name = "Ethan Brooks"
+role = "Product Designer"
+dialogue = PackedStringArray("A figure in the server room? That's not possible. The door badge log is clean.", "I was asleep by midnight. I didn't hear a thing.", "Maybe the night cameras were just glitching. It happens.")
+shirt_color = Color(0.42, 0.24, 0.20, 1)
+
+[node name="NoorHaddad" parent="MorningWorkers" instance=ExtResource("13")]
+position = Vector3(-15.0, 0.0, 13.0)
+patrol_points = PackedVector3Array(-20.0, 0.0, 13.0, -12.0, 0.0, 13.0, -12.0, 0.0, 20.0, -20.0, 0.0, 20.0)
+worker_name = "Noor Haddad"
+role = "Data Engineer"
+dialogue = PackedStringArray("The monitors turning on by themselves? They have scheduled wake timers.", "No, I haven't seen any white eyes. Are you feeling okay?", "There are no incidents in the system report.")
+shirt_color = Color(0.22, 0.42, 0.34, 1)
+
+[node name="OliverReed" parent="MorningWorkers" instance=ExtResource("13")]
+position = Vector3(17.0, 0.0, 12.0)
+patrol_points = PackedVector3Array(13.0, 0.0, 11.0, 22.0, 0.0, 11.0, 22.0, 0.0, 17.0, 13.0, 0.0, 17.0)
+worker_name = "Oliver Reed"
+role = "IT Support"
+dialogue = PackedStringArray("I checked the cameras. Nothing out of the ordinary.", "If the lights flickered, put in a facilities ticket.", "You were alone on shift. Maybe the lack of sleep got to you.")
+shirt_color = Color(0.28, 0.29, 0.42, 1)
+
+[node name="PriyaNair" parent="MorningWorkers" instance=ExtResource("13")]
+position = Vector3(-8.0, 0.0, 23.0)
+patrol_points = PackedVector3Array(-11.0, 0.0, 22.0, -5.0, 0.0, 22.0, -5.0, 0.0, 25.0, -11.0, 0.0, 25.0)
+worker_name = "Priya Nair"
+role = "Executive Assistant"
+dialogue = PackedStringArray("The executive floor was quiet all night. I locked up before I left.", "That's a strange story, but there's nothing in the morning report.", "Please tell Facilities if you notice anything else. I'm sure it's a simple explanation.")
+shirt_color = Color(0.48, 0.31, 0.18, 1)
+
+[node name="DanielPark" parent="MorningWorkers" instance=ExtResource("13")]
+position = Vector3(10.0, 0.0, 23.0)
+patrol_points = PackedVector3Array(7.0, 0.0, 21.0, 13.0, 0.0, 21.0, 13.0, 0.0, 25.0, 7.0, 0.0, 25.0)
+worker_name = "Daniel Park"
+role = "People Operations"
+dialogue = PackedStringArray("The office looks completely normal to me.", "You should take a break. Nobody expects you to stay awake forever.", "I believe you had a rough night. I don't think anything paranormal happened.")
+shirt_color = Color(0.18, 0.34, 0.40, 1)

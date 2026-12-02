@@ -1,0 +1,56 @@
+MainOffice (Node3D) — MainOffice.gd
+├── WorldEnvironment (WorldEnvironment)
+├── WorldGeometry (Node3D) — OfficeBuilder.gd
+│   ├── Full-height west/east glass curtain walls with mullions
+│   ├── Four large office wings: cubicles, server room, breakroom, executive suite
+│   ├── Dedicated enclosed Security Control Room and physical desk
+│   ├── Reception lobby, boardroom, glass partitions and server racks
+│   └── MorningSunDisc + MorningSunlight DirectionalLight3D
+├── ZoneMarkers (Node3D)
+│   ├── CubicleFarm/Anomalies
+│   ├── ServerRoom/Anomalies + WhiteEyesBehindRack
+│   ├── ExecutiveHallway/Anomalies + WhiteEyesInHall
+│   └── Breakroom/Anomalies
+├── AnomalyManager (Node)
+├── SecurityDesk (Node3D) — positioned inside Security Control Room
+│   ├── LeftMonitor (CCTVSystem; monitor_number=1)
+│   │   ├── Screen / FeedLabel
+│   │   ├── SubViewport/FeedCameraA + FeedCameraB
+│   │   ├── NextFeedButton
+│   │   └── ReportButton
+│   └── RightMonitor (CCTVSystem; monitor_number=2)
+│       ├── Screen / FeedLabel
+│       ├── SubViewport/FeedCameraA + FeedCameraB
+│       ├── NextFeedButton
+│       └── ReportButton
+├── Player (CharacterBody3D)
+│   └── Head/Camera3D/InteractionRay + FlashlightRay + Flashlight
+├── LoopingCorridor
+│   ├── StraightGate
+│   ├── BypassDoor
+│   ├── BypassRouteArea
+│   ├── KeycardTerminal
+│   └── TerminalBeacon
+├── NightDirector — 00:00–06:00 horror shift
+├── MorningDirector — safe 06:00–09:00 day shift
+├── MorningWorkers (Node3D; hidden until 06:00)
+│   ├── MayaChen (Coworker.gd)
+│   ├── EthanBrooks (Coworker.gd)
+│   ├── NoorHaddad (Coworker.gd)
+│   ├── OliverReed (Coworker.gd)
+│   ├── PriyaNair (Coworker.gd)
+│   └── DanielPark (Coworker.gd)
+└── HUD
+    ├── ClockLabel / ObjectiveLabel / NavigationBanner
+    ├── Crosshair (single translucent dot)
+    ├── InteractionPanel (mouse action prompt)
+    ├── DialoguePanel (coworker conversation)
+    ├── GlitchOverlay / MessageLabel / ControlLabel
+    └── GameOverLabel
+
+
+Runtime geometry additions created by OfficeBuilder.gd:
+- EntryDoorHeader
+- EntryGlassLeft / EntryGlassRight (full-width collision-enabled glass glazing with central sliding-door leaves)
+- WorldSafetyFloor (invisible catch collider beneath the main floor)
+- MorningSunDisc and MorningSunlight (animated during the 06:00–09:00 phase)

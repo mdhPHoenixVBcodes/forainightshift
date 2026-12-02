@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/CCTVSystem.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/CCTVButton.gd" id="2"]
+
+[sub_resource type="BoxShape3D" id="ButtonShape"]
+size = Vector3(0.38, 0.16, 0.32)
+
+[sub_resource type="BoxMesh" id="ButtonMesh"]
+size = Vector3(0.38, 0.16, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="ButtonMat"]
+albedo_color = Color(0.18, 0.24, 0.3, 1)
+metallic = 0.25
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="CycleButtonMat"]
+albedo_color = Color(0.08, 0.42, 0.58, 1)
+shading_mode = 0
+emission_enabled = true
+emission = Color(0.04, 0.35, 0.55, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="StandardMaterial3D" id="ReportButtonMat"]
+albedo_color = Color(0.12, 0.43, 0.30, 1)
+shading_mode = 0
+emission_enabled = true
+emission = Color(0.05, 0.34, 0.20, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="BoxMesh" id="ScreenFrameMesh"]
+size = Vector3(1.62, 0.94, 0.10)
+
+[node name="CCTVSystem" type="Node3D"]
+script = ExtResource("1")
+
+[node name="ScreenFrame" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.58, -0.08)
+mesh = SubResource("ScreenFrameMesh")
+material_override = SubResource("ButtonMat")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.58, -0.025)
+
+[node name="FeedLabel" type="Label3D" parent="."]
+position = Vector3(0, 2.12, -0.015)
+text = "MONITOR"
+font_size = 20
+pixel_size = 0.005
+outline_size = 4
+modulate = Color(0.56, 0.88, 1, 1)
+billboard = 1
+
+[node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(320, 180)
+render_target_update_mode = 3
+
+[node name="FeedCameraA" type="Camera3D" parent="SubViewport"]
+current = true
+
+[node name="FeedCameraB" type="Camera3D" parent="SubViewport"]
+current = false
+
+[node name="NextFeedButton" type="StaticBody3D" parent="."]
+position = Vector3(0.66, 0.96, 0.34)
+script = ExtResource("2")
+action = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NextFeedButton"]
+shape = SubResource("ButtonShape")
+
+[node name="ButtonVisual" type="MeshInstance3D" parent="NextFeedButton"]
+mesh = SubResource("ButtonMesh")
+material_override = SubResource("CycleButtonMat")
+
+[node name="ButtonText" type="Label3D" parent="NextFeedButton"]
+position = Vector3(0.0, 0.17, 0.0)
+text = "NEXT"
+font_size = 18
+pixel_size = 0.004
+outline_size = 3
+modulate = Color(0.55, 0.88, 1, 1)
+billboard = 1
+
+[node name="ReportButton" type="StaticBody3D" parent="."]
+position = Vector3(-0.66, 0.96, 0.34)
+script = ExtResource("2")
+action = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReportButton"]
+shape = SubResource("ButtonShape")
+
+[node name="ButtonVisual" type="MeshInstance3D" parent="ReportButton"]
+mesh = SubResource("ButtonMesh")
+material_override = SubResource("ReportButtonMat")
+
+[node name="ButtonText" type="Label3D" parent="ReportButton"]
+position = Vector3(0.0, 0.17, 0.0)
+text = "REPORT"
+font_size = 18
+pixel_size = 0.004
+outline_size = 3
+modulate = Color(0.58, 1, 0.76, 1)
+billboard = 1
